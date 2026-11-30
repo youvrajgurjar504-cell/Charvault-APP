@@ -113,8 +113,8 @@ module.exports = async function handler(req, res) {
 
     if (mode === 'text') {
       const models = [
-        process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash',
-        'gemini-2.5-flash-lite'
+        process.env.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite',
+        'gemini-3.5-flash'
       ];
 
       let lastErr = 'Gemini API failed.';
