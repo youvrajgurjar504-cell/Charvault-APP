@@ -1,6 +1,4 @@
 const rateMap = new Map();
-let cachedTextModel = '';
-let cachedImageModel = '';
 
 function sendJson(res, status, data) {
   res.statusCode = status;
@@ -61,74 +59,6 @@ function recordRateUse(ip, limit) {
   return { used: next, remaining: Math.max(0, limit - next) };
 }
 
-async function discoverModels(apiKey, type) {
-  const list = [];
-  if (type === 'text' && process.env.GEMINI_TEXT_MODEL) {
-    list.push(process.env.GEMINI_TEXT_MODEL.trim());
-  }
-  if (type === 'image' && process.env.GEMINI_IMAGE_MODEL) {
-    list.push(process.env.GEMINI_IMAGE_MODEL.trim());
-  }
-  if (type === 'text' && cachedTextModel && !list.includes(cachedTextModel)) {
-    list.push(cachedTextModel);
-  }
-  if (type === 'image' && cachedImageModel && !list.includes(cachedImageModel)) {
-    list.push(cachedImageModel);
-  }
-
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
-    );
-    if (resp.ok) {
-      const data = await resp.json();
-      const models = (data && data.models) || [];
-      const filtered = models
-        .filter((m) => {
-          if (!m || typeof m.name !== 'string') return false;
-          const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
-          if (!methods.includes('generateContent')) return false;
-          if (!/gemini/i.test(m.name)) return false;
-          if (type === 'image') {
-            return /image/i.test(m.name);
-          }
-          return /flash/i.test(m.name) && !/image|audio|tts|robotics|computer-use|embedding/i.test(m.name);
-        })
-        .map((m) => m.name.replace(/^models\//, ''));
-
-      const ver = (s) => {
-        const m = s.match(/gemini-(\d+(?:\.\d+)?)/i);
-        return m ? parseFloat(m[1]) : 0;
-      };
-      const isUnstable = (s) => (/preview|exp|alpha|beta/i.test(s) ? 1 : 0);
-      const isLite = (s) => (/lite/i.test(s) ? 1 : 0);
-
-      filtered.sort((a, b) => {
-        const vDiff = ver(b) - ver(a);
-        if (vDiff !== 0) return vDiff;
-        const uDiff = isUnstable(a) - isUnstable(b);
-        if (uDiff !== 0) return uDiff;
-        const lDiff = isLite(a) - isLite(b);
-        if (lDiff !== 0) return lDiff;
-        return a.length - b.length;
-      });
-
-      for (const name of filtered) {
-        if (!list.includes(name)) list.push(name);
-      }
-    }
-  } catch (e) {}
-
-  const fallbacks = type === 'image'
-    ? ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']
-    : ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-
-  for (const fb of fallbacks) {
-    if (!list.includes(fb)) list.push(fb);
-  }
-  return list.slice(0, 6);
-}
-
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -182,23 +112,31 @@ module.exports = async function handler(req, res) {
     }
 
     if (mode === 'text') {
-      const models = await discoverModels(apiKey, 'text');
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.75, maxOutputTokens: 4096 }
-      };
-      if (systemInstruction) {
-        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-      }
-      if (expectJson) {
-        payload.generationConfig.responseMimeType = 'application/json';
-      }
+      const models = [
+        process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash',
+        'gemini-2.5-flash-lite'
+      ];
 
       let lastErr = 'Gemini API failed.';
       let lastStatus = 500;
 
       for (const model of models) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,
+            thinkingConfig: { thinkingBudget: 0 }
+          }
+        };
+        if (systemInstruction) {
+          payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+        }
+        if (expectJson) {
+          payload.generationConfig.responseMimeType = 'application/json';
+        }
+
         const apiResp = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -207,7 +145,6 @@ module.exports = async function handler(req, res) {
         const data = await apiResp.json().catch(() => ({}));
 
         if (apiResp.ok) {
-          cachedTextModel = model;
           if (!usingOwnKey) {
             const updated = recordRateUse(ip, dailyLimit);
             quota.used = updated.used;
@@ -229,44 +166,38 @@ module.exports = async function handler(req, res) {
     }
 
     if (mode === 'image') {
-      const models = await discoverModels(apiKey, 'image');
+      const imgModel = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${imgModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const imgPrompt = `${prompt}. Aspect ratio ${aspectRatio}. High quality, clean composition, no watermark.`;
-      let lastErr = 'Image generation not available on this API key.';
-
-      for (const imgModel of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${imgModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const apiResp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: imgPrompt }] }],
-            generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-          })
-        });
-        const data = await apiResp.json().catch(() => ({}));
-
-        if (apiResp.ok) {
-          const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-          const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
-          if (imgPart) {
-            cachedImageModel = imgModel;
-            if (!usingOwnKey) {
-              const updated = recordRateUse(ip, dailyLimit);
-              quota.used = updated.used;
-              quota.remaining = updated.remaining;
-            }
-            const mime = imgPart.inlineData.mimeType || 'image/png';
-            return sendJson(res, 200, {
-              imageDataUrl: `data:${mime};base64,${imgPart.inlineData.data}`,
-              model: imgModel,
-              quota
-            });
+      const apiResp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: imgPrompt }] }],
+          generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+        })
+      });
+      const data = await apiResp.json().catch(() => ({}));
+      if (apiResp.ok) {
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
+        if (imgPart) {
+          if (!usingOwnKey) {
+            const updated = recordRateUse(ip, dailyLimit);
+            quota.used = updated.used;
+            quota.remaining = updated.remaining;
           }
+          const mime = imgPart.inlineData.mimeType || 'image/png';
+          return sendJson(res, 200, {
+            imageDataUrl: `data:${mime};base64,${imgPart.inlineData.data}`,
+            quota
+          });
         }
-        lastErr = (data && data.error && data.error.message) || lastErr;
       }
-
-      return sendJson(res, 400, { error: lastErr, quota });
+      return sendJson(res, 400, {
+        error: (data && data.error && data.error.message) || 'Image generation not available on this API key.',
+        quota
+      });
     }
 
     return sendJson(res, 400, { error: 'Invalid mode.' });
