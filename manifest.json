@@ -1,0 +1,24 @@
+{
+  "name": "CharVault Pro \u2014 AI Creator Studio",
+  "short_name": "CharVault",
+  "description": "Consistent AI Characters, Worlds, Multi-Scene Episodes & Viral Hinglish Hooks for Shorts & Reels Creators.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d17",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

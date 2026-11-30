@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7c5cff" />
+  <meta name="description" content="CharVault Pro — Consistent AI Characters, Worlds, Multi-Scene Episodes & Viral Hinglish Hooks for Shorts & Reels Creators." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>CharVault Pro — AI Creator Studio</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --surface: #131627;
+      --surface-2: #1b2038;
+      --border: #2a3154;
+      --text: #f3f5ff;
+      --muted: #98a2c7;
+      --primary: #7c5cff;
+      --primary-2: #9f85ff;
+      --gold: #ffb84d;
+      --green: #2ee59d;
+      --red: #ff5c7c;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    a { color: var(--primary-2); text-decoration: none; }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 13, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      max-width: 760px; margin: 0 auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c5cff, #ffb84d);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #0b0d17;
+      box-shadow: 0 4px 14px rgba(124,92,255,0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 10px; color: var(--gold); font-weight: 600; display: block; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary-2); color: #fff; }
+    .quota-badge {
+      background: rgba(46, 229, 157, 0.12);
+      border: 1px solid rgba(46, 229, 157, 0.35);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px; font-weight: 700;
+      cursor: pointer;
+    }
+    .quota-badge.low {
+      background: rgba(255, 92, 124, 0.14);
+      border-color: rgba(255, 92, 124, 0.4);
+      color: var(--red);
+    }
+    .style-bar {
+      max-width: 760px; margin: 8px auto 0;
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .style-bar::-webkit-scrollbar { display: none; }
+    .style-label { font-size: 11px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+    .style-select {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 600;
+      color: var(--gold); flex: 1; min-width: 150px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px; margin: 0 auto; padding: 14px;
+    }
+    .tab-pane { display: none; animation: fadeIn 0.18s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .early-badge {
+      background: linear-gradient(90deg, rgba(255,184,77,0.18), rgba(124,92,255,0.22));
+      border: 1px solid rgba(255,184,77,0.45);
+      color: var(--gold);
+      font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); margin: 10px 0 5px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+    .textarea { min-height: 76px; resize: vertical; }
+
+    .btn {
+      border: none; border-radius: 12px;
+      padding: 11px 14px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c5cff, #5d3dff);
+      color: #fff; width: 100%;
+      box-shadow: 0 6px 18px rgba(124,92,255,0.32);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffb84d, #ff8c37);
+      color: #0b0d17;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: rgba(255, 92, 124, 0.14);
+      border: 1px solid rgba(255, 92, 124, 0.35);
+      color: var(--red);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 9px; }
+
+    /* Mode Switcher */
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 13px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .seg-btn {
+      background: transparent; border: none; border-radius: 10px;
+      padding: 9px 8px; font-size: 12px; font-weight: 700; color: var(--muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .seg-btn.active {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--primary);
+    }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(124,92,255,0.22);
+      border-color: var(--primary-2);
+      color: #fff;
+    }
+
+    /* Character / Place Grid */
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+      gap: 10px;
+    }
+    .vault-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .vault-card.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(46,229,157,0.22);
+    }
+    .vault-thumb {
+      width: 100%; height: 116px;
+      background: linear-gradient(135deg, #1f2547, #14172b);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; position: relative; overflow: hidden;
+    }
+    .vault-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .vault-body { padding: 9px 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .vault-name { font-size: 13px; font-weight: 700; }
+    .vault-meta { font-size: 11px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .vault-actions { display: flex; gap: 5px; margin-top: auto; padding-top: 6px; }
+
+    /* Staging Row */
+    .stage-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-top: 8px;
+    }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .stage-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    /* Output Cards */
+    .out-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .out-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .out-tag {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--gold);
+    }
+    .out-text {
+      font-size: 13px; color: #e9ecff; white-space: pre-wrap; word-break: break-word;
+      background: rgba(11,13,23,0.55); padding: 10px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(19, 22, 39, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: 760px; margin: 0 auto;
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+    }
+    .nav-item {
+      background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 4px; font-size: 10px; font-weight: 700; cursor: pointer;
+      border-radius: 10px;
+    }
+    .nav-item .ico { font-size: 18px; }
+    .nav-item.active { color: var(--primary-2); background: rgba(124,92,255,0.12); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(4, 6, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%; max-width: 560px;
+      max-height: 88vh; overflow-y: auto;
+      padding: 16px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: #1f2647; color: #fff; border: 1px solid var(--primary-2);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .install-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(90deg, rgba(124,92,255,0.22), rgba(255,184,77,0.16));
+      border: 1px solid var(--primary);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .install-banner.show { display: flex; }
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .muted-note { font-size: 11px; color: var(--muted); }
+    .preview-box {
+      width: 100%; max-height: 240px; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 8px;
+    }
+    .preview-box img { width: 100%; max-height: 240px; object-fit: contain; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-icon">CV</div>
+        <div>
+          <div class="brand-title">CharVault Pro</div>
+          <span class="brand-sub" data-i18n="earlyTag">EARLY ACCESS • FREE LAUNCH</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="quota-badge" id="quotaBadge" onclick="openSettings()" title="Daily Free AI Quota">⚡ 5/5 Free</button>
+        <button class="pill-btn" id="langBtn" onclick="toggleLang()">हिं / EN</button>
+        <button class="pill-btn" onclick="openSettings()">⚙️</button>
+      </div>
+    </div>
+    <div class="style-bar">
+      <span class="style-label" data-i18n="styleLock">🎨 Style Lock:</span>
+      <select class="style-select" id="globalStyle" onchange="saveSettings()">
+        <option value="3D Pixar-style animated cinematic, expressive big eyes, soft rim lighting, vibrant textures, ultra detailed">3D Pixar Cinematic</option>
+        <option value="2D Anime style, crisp lineart, dramatic cel shading, expressive anime emotions, studio quality">2D Anime Studio</option>
+        <option value="Hyper-realistic cinematic photography, 35mm lens, shallow depth of field, natural Indian lighting">Hyper-Realistic Cinematic</option>
+        <option value="Vibrant Desi Indian 3D cartoon style, colorful rural aesthetic, warm sunlight, playful expressive faces">Desi 3D Cartoon</option>
+        <option value="Handcrafted claymation stop-motion style, tactile clay textures, miniature studio lighting">Claymation Stop-Motion</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PWA INSTALL BANNER -->
+    <div class="install-banner" id="installBanner">
+      <div style="font-size:12px;">
+        <strong data-i18n="installTitle">Install CharVault App</strong><br/>
+        <span class="muted-note" data-i18n="installSub">Home screen par full-screen app jaisa chalayein</span>
+      </div>
+      <button class="btn btn-gold btn-sm" id="installBtn">Install</button>
+    </div>
+
+    <!-- ==================== TAB 1: PRO STUDIO ==================== -->
+    <section class="tab-pane active" id="tab-studio">
+      <div class="card">
+        <div class="seg">
+          <button class="seg-btn active" id="modeSingleBtn" onclick="setGenMode('single')">
+            <span data-i18n="modeSingle">🎬 Single Scene</span>
+            <span class="muted-note" style="font-size:10px;" data-i18n="modeSingleSub">1 Viral Clip Prompt</span>
+          </button>
+          <button class="seg-btn" id="modeEpisodeBtn" onclick="setGenMode('episode')">
+            <span>🎞️ <span data-i18n="modeEpisode">Full Episode Chain</span></span>
+            <span class="early-badge">PRO • Free in Early Access</span>
+          </button>
+        </div>
+
+        <!-- Select Characters (1 to 3) -->
+        <div class="card-head" style="margin-bottom:6px;">
+          <span class="card-title" data-i18n="selectChars">1. Characters Chuno (1–3)</span>
+          <button class="btn btn-ghost btn-sm" onclick="switchTab('chars')">+ Add New</button>
+        </div>
+        <div class="chips" id="studioCharChips"></div>
+        <div id="stagingArea"></div>
+
+        <!-- Select World / Place -->
+        <label class="label" data-i18n="selectWorld">2. World / Location Chuno</label>
+        <select class="select" id="studioWorld"></select>
+
+        <!-- Action / Story Input -->
+        <label class="label" id="actionLabel" data-i18n="actionLabel">3. Scene Action ya Story Idea likho (Hindi / Hinglish / English)</label>
+        <textarea class="textarea" id="sceneAction" placeholder="e.g. Chintu chai peete hue ghabra gaya jab Guddu ne bataya ki 500 ka note asli nahi hai..."></textarea>
+        <div class="chips" style="margin-top:6px;">
+          <button class="chip" onclick="fillSample(0)">☕ Chai Tapri Twist</button>
+          <button class="chip" onclick="fillSample(1)">💵 ₹500 Note Attitude</button>
+          <button class="chip" onclick="fillSample(2)">👻 Banyan Tree Mystery</button>
+        </div>
+
+        <!-- Episode Scene Count (Only for Episode Mode) -->
+        <div id="episodeOptions" style="display:none; margin-top:10px;">
+          <div class="row-2">
+            <div>
+              <label class="label" style="margin-top:0;">Scenes (7–8s each)</label>
+              <select class="select" id="sceneCount">
+                <option value="4">4 Connected Scenes (~30s)</option>
+                <option value="5" selected>5 Connected Scenes (~38s)</option>
+                <option value="6">6 Connected Scenes (~45s)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" style="margin-top:0;">Ending Style</label>
+              <select class="select" id="endingStyle">
+                <option value="Two-Part Cliffhanger (Part 2 tease)">Cliffhanger (Part 2)</option>
+                <option value="Funny Punchline Twist">Funny Twist</option>
+                <option value="Emotional / Moral Ending">Emotional / Moral</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: Ratio, AI Tool, Camera, Mood -->
+        <div class="row-2" style="margin-top:10px;">
+          <div>
+            <label class="label" style="margin-top:0;">Aspect Ratio</label>
+            <select class="select" id="aspectRatio">
+              <option value="9:16" selected>9:16 (Shorts / Reels)</option>
+              <option value="16:9">16:9 (YouTube Long)</option>
+              <option value="1:1">1:1 (Square Post)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" style="margin-top:0;">AI Tool Optimizer</label>
+            <select class="select" id="toolTarget">
+              <option value="Dual (Image + Video Prompts)">Dual (Image + Video)</option>
+              <option value="Imagen / Midjourney (Hyper-detailed Still Prompts)">Imagen / Midjourney</option>
+              <option value="Veo / Kling / Runway (Motion, Camera & Lip-sync Prompts)">Veo / Kling / Runway</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="label">Camera Angle</label>
+        <div class="chips" id="cameraChips"></div>
+
+        <label class="label">Lighting & Mood</label>
+        <div class="chips" id="moodChips"></div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" id="generateBtn" onclick="generateStudioOutput()">
+            ✨ <span data-i18n="genBtn">Generate Consistent Prompt & Viral Pack</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- OUTPUT SECTION -->
+      <div id="outputSection" style="display:none;">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">🚀 <span data-i18n="outTitle">Generated Creator Pack</span></span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="copyFullOutput()">📋 Copy Full</button>
+              <button class="btn btn-gold btn-sm" onclick="openSaveEpisodeModal()">💾 Save</button>
+            </div>
+          </div>
+          <div id="outputCards"></div>
+        </div>
+
+        <!-- Auto Viral Packaging: Thumbnail + SEO -->
+        <div class="card" id="viralPackCard" style="display:none;">
+          <div class="card-head">
+            <span class="card-title">🔥 Viral Thumbnail & SEO Pack</span>
+            <span class="early-badge">PRO • Free in Early Access</span>
+          </div>
+          <div id="viralPackBody"></div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" id="genThumbBtn" onclick="generateThumbnailPreview()">🖼️ Generate AI Thumbnail Preview</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyViralSeo()">📋 Copy Title + Hashtags</button>
+          </div>
+          <div class="preview-box" id="thumbPreviewBox" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHARACTER STUDIO ==================== -->
+    <section class="tab-pane" id="tab-chars">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🎭 <span data-i18n="charVaultTitle">Character Consistency Vault</span></span>
+          <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openCharModal()">+ New Character</button>
+        </div>
+        <p class="muted-note" style="margin:0 0 10px;" data-i18n="charVaultDesc">Ek baar character ki face, outfit aur habit lock karo—har scene mein bilkul same dikhega.</p>
+        <div class="grid-2" id="charGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🇮🇳 Ready-Made Indian Character Packs</span>
+          <span class="muted-note">1-Click Add</span>
+        </div>
+        <div class="chips" id="charTemplateChips"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WORLD / PLACE STUDIO ==================== -->
+    <section class="tab-pane" id="tab-worlds">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🗺️ <span data-i18n="worldVaultTitle">World & Location Vault</span></span>
+          <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openWorldModal()">+ New Place</button>
+        </div>
+        <p class="muted-note" style="margin:0 0 10px;" data-i18n="worldVaultDesc">Gaon ka chauraha, chai tapri, haveli ya classroom lock karo taaki background & lighting consistent rahe.</p>
+        <div class="grid-2" id="worldGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🇮🇳 Ready-Made Indian Locations</span>
+          <span class="muted-note">1-Click Add</span>
+        </div>
+        <div class="chips" id="worldTemplateChips"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SAVED EPISODES & BACKUP ==================== -->
+    <section class="tab-pane" id="tab-saved">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">📂 <span data-i18n="savedTitle">Saved Episodes & Prompts</span></span>
+          <select class="select" id="folderFilter" style="width:auto; padding:5px 10px; font-size:12px;" onchange="renderSaved()"></select>
+        </div>
+        <div id="savedList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">💾 Vault Backup & Storage</span>
+          <span class="muted-note" id="storageMeter">Calculating...</span>
+        </div>
+        <p class="muted-note" style="margin:0 0 10px;">Apne saare Characters, Worlds aur Episodes ki JSON backup file download karo ya doosre phone mein restore karo.</p>
+        <div class="row-2">
+          <button class="btn btn-ghost" onclick="exportVault()">⬇️ Export Backup (.json)</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ Import Backup</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importVault(event)" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-studio" onclick="switchTab('studio')">
+      <span class="ico">🎬</span>
+      <span data-i18n="navStudio">Studio</span>
+    </button>
+    <button class="nav-item" id="nav-chars" onclick="switchTab('chars')">
+      <span class="ico">🎭</span>
+      <span data-i18n="navChars">Characters</span>
+    </button>
+    <button class="nav-item" id="nav-worlds" onclick="switchTab('worlds')">
+      <span class="ico">🗺️</span>
+      <span data-i18n="navWorlds">Worlds</span>
+    </button>
+    <button class="nav-item" id="nav-saved" onclick="switchTab('saved')">
+      <span class="ico">📂</span>
+      <span data-i18n="navSaved">Saved</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ADD / EDIT CHARACTER -->
+  <div class="modal-bg" id="charModal">
+    <div class="modal">
+      <div class="card-head">
+        <span class="card-title" id="charModalTitle">🎭 New Character Studio</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('charModal')">✕</button>
+      </div>
+      <input type="hidden" id="cId" />
+      <label class="label">Quick Idea (1 line in Hindi/Hinglish → AI will auto-fill bible)</label>
+      <div style="display:flex; gap:6px;">
+        <input class="input" id="cQuickIdea" placeholder="e.g. Ek shararti 10 saal ka gaon ka ladka, red kurta, bade expressive eyes" />
+        <button class="btn btn-gold btn-sm" id="autoCharBtn" onclick="autoBuildCharacter()" style="white-space:nowrap;">✨ AI Fill</button>
+      </div>
+      <label class="label">Character Name *</label>
+      <input class="input" id="cName" placeholder="e.g. Chintu" />
+      <div class="row-2">
+        <div>
+          <label class="label">Age / Type</label>
+          <input class="input" id="cAge" placeholder="e.g. 10-year-old boy / Talking ₹500 Note" />
+        </div>
+        <div>
+          <label class="label">Voice Tone</label>
+          <input class="input" id="cVoice" placeholder="e.g. Energetic, witty Hindi boy" />
+        </div>
+      </div>
+      <label class="label">Permanent Face & Hair Lock *</label>
+      <textarea class="textarea" id="cFace" style="min-height:58px;" placeholder="Big expressive brown eyes, messy black hair, round cheerful face, small dimple"></textarea>
+      <label class="label">Permanent Outfit & Colors Lock *</label>
+      <textarea class="textarea" id="cOutfit" style="min-height:54px;" placeholder="Bright yellow cotton kurta, blue denim shorts, red thread on right wrist, worn sneakers"></textarea>
+      <label class="label">Signature Habit / Personality</label>
+      <input class="input" id="cHabit" placeholder="e.g. Scratches head when confused, dramatic eyebrow raise" />
+
+      <!-- Visual Reference Preview + Upload -->
+      <label class="label">Master Reference Image <span class="early-badge">PRO • Free in Early Access</span></label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="genCharImgBtn" onclick="generateEntityImage('char')">🎨 Generate AI Preview</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('cImgUpload').click()">📁 Upload Gallery Photo</button>
+        <button class="btn btn-danger btn-sm" onclick="clearEntityImg('char')">🗑️ Clear</button>
+        <input type="file" id="cImgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'char')" />
+      </div>
+      <div class="preview-box" id="cPreviewBox" style="display:none;"></div>
+
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="btn btn-primary" onclick="saveCharacter()">💾 Save Character to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT WORLD -->
+  <div class="modal-bg" id="worldModal">
+    <div class="modal">
+      <div class="card-head">
+        <span class="card-title" id="worldModalTitle">🗺️ New World / Place Studio</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('worldModal')">✕</button>
+      </div>
+      <input type="hidden" id="wId" />
+      <label class="label">Quick Idea (1 line in Hindi/Hinglish → AI auto-fills location details)</label>
+      <div style="display:flex; gap:6px;">
+        <input class="input" id="wQuickIdea" placeholder="e.g. Gaon ki shaam wali jalebi ki dukaan, garam kadhai aur peeli lights" />
+        <button class="btn btn-gold btn-sm" id="autoWorldBtn" onclick="autoBuildWorld()" style="white-space:nowrap;">✨ AI Fill</button>
+      </div>
+      <label class="label">Location Name *</label>
+      <input class="input" id="wName" placeholder="e.g. Village Chai Tapri" />
+      <label class="label">Permanent Environment & Landmarks *</label>
+      <textarea class="textarea" id="wDesc" placeholder="Rustic wooden Indian village tea stall under a neem tree, steaming aluminum kettle, glass biscuit jars, wooden benches, dirt road..."></textarea>
+      <div class="row-2">
+        <div>
+          <label class="label">Default Lighting</label>
+          <input class="input" id="wLight" placeholder="e.g. Warm golden hour sunlight" />
+        </div>
+        <div>
+          <label class="label">Color Palette</label>
+          <input class="input" id="wPalette" placeholder="e.g. Warm ochre, tea brown, leafy green" />
+        </div>
+      </div>
+
+      <label class="label">Master Location Reference <span class="early-badge">PRO • Free in Early Access</span></label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="genWorldImgBtn" onclick="generateEntityImage('world')">🎨 Generate AI Preview</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('wImgUpload').click()">📁 Upload Photo</button>
+        <button class="btn btn-danger btn-sm" onclick="clearEntityImg('world')">🗑️ Clear</button>
+        <input type="file" id="wImgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'world')" />
+      </div>
+      <div class="preview-box" id="wPreviewBox" style="display:none;"></div>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveWorld()">💾 Save Place to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVE TO EPISODE FOLDER -->
+  <div class="modal-bg" id="saveEpModal">
+    <div class="modal">
+      <div class="card-head">
+        <span class="card-title">💾 Save to Episode Folder</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('saveEpModal')">✕</button>
+      </div>
+      <label class="label">Episode / Project Folder Name</label>
+      <input class="input" id="epFolderInput" placeholder="e.g. Episode 1 - Chai Mystery" />
+      <label class="label">Scene Title</label>
+      <input class="input" id="epTitleInput" placeholder="e.g. Part 1 - Fake 500 Note Twist" />
+      <div style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="confirmSaveEpisode()">Save Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS & QUOTA -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <div class="card-head">
+        <span class="card-title">⚙️ AI Settings & Free Quota</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="out-card">
+        <div class="out-head">
+          <span class="out-tag">Built-in Free Early Access Quota</span>
+          <span id="modalQuotaText" style="font-size:12px; font-weight:700; color:var(--green);">5 / 5 Left Today</span>
+        </div>
+        <p class="muted-note" style="margin:0;">Roz aapko 5 free AI generations built-in milte hain (midnight IST par reset hota hai). Agar aapko bina limit ke unlimited scenes aur images banani hain, toh neeche apni free Google AI Studio key daal sakte hain.</p>
+      </div>
+
+      <label class="label">Optional: Apni Free Gemini API Key (Unlimited Mode)</label>
+      <input class="input" type="password" id="userApiKeyInput" placeholder="AIzaSy... (Leave empty to use built-in free quota)" />
+      <p class="muted-note" style="margin:5px 0 12px;">Key sirf aapke phone ke browser mein save rehti hai. Free key <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com</a> se milti hai.</p>
+
+      <label class="label">Feedback / Bug Report Link (Optional)</label>
+      <input class="input" id="feedbackLinkInput" placeholder="https://forms.gle/... ya apna Telegram/Instagram link" />
+
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="btn btn-primary" onclick="saveApiSettings()">💾 Save Settings</button>
+      </div>
+      <div style="margin-top:12px; text-align:center;">
+        <a id="feedbackAnchor" href="https://t.me/" target="_blank" class="muted-note" style="text-decoration:underline;">💬 Send Feedback / Report a Bug</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   STATE & DEFAULT DATA
+   ========================================================= */
+const STORAGE_KEY = 'charvault_pro_v2_data';
+const DAILY_LIMIT = 5;
+
+const DEFAULT_CHARS = [
+  {
+    id: 'c_chintu',
+    name: 'Chintu',
+    emoji: '👦',
+    age: '10-year-old mischievous Indian village boy',
+    voice: 'Energetic, fast-talking Hinglish kid',
+    face: 'Big expressive brown eyes, messy spiky black hair, round cheerful cheeks, animated eyebrows',
+    outfit: 'Bright saffron-yellow cotton kurta, navy blue shorts, red kalawa thread on right wrist, dusty canvas sneakers',
+    habit: 'Raises one eyebrow dramatically when hatching a prank',
+    image: ''
+  },
+  {
+    id: 'c_guddu',
+    name: 'Chai-Master Guddu',
+    emoji: '☕',
+    age: '34-year-old witty Indian tea-stall owner',
+    voice: 'Warm, sarcastic Desi uncle tone',
+    face: 'Thick curled handlebar mustache, friendly crinkles around eyes, warm brown skin, wide expressive grin',
+    outfit: 'White cotton vest over checkered lungi/trousers, red gamcha towel draped over left shoulder, steel wristwatch',
+    habit: 'Pours steaming tea from high up while giving life advice',
+    image: ''
+  },
+  {
+    id: 'c_note500',
+    name: 'Attitude ₹500 Note',
+    emoji: '💵',
+    age: 'Anthropomorphized proud Indian ₹500 currency note',
+    voice: 'Deep, dramatic Bollywood hero style voice',
+    face: 'Stylish 3D cartoon eyes wearing tiny gold sunglasses, confident smirk printed seamlessly on stone-grey currency surface',
+    outfit: 'Crisp Indian 500 rupee banknote body with slender cartoon arms and legs, shiny white gloves and tiny sneakers',
+    habit: 'Adjusts sunglasses proudly whenever smaller notes talk',
+    image: ''
+  }
+];
+
+const DEFAULT_WORLDS = [
+  {
+    id: 'w_tapri',
+    name: 'Village Chai Tapri',
+    emoji: '🫖',
+    desc: 'Cozy rustic Indian roadside tea stall under a giant neem tree, wooden counter with glass biscuit jars, steaming aluminum kettle on stove, clay kulhads, wooden benches, colorful painted Hindi signboard, warm village lane behind',
+    light: 'Golden hour warm afternoon sunlight with soft tea steam glow',
+    palette: 'Warm ochre, chai amber, rustic wood brown, leafy green',
+    image: ''
+  },
+  {
+    id: 'w_chauraha',
+    name: 'Banyan Tree Chauraha',
+    emoji: '🌳',
+    desc: 'Central Indian village square with a massive ancient banyan tree and circular brick chabutra platform, dirt crossroads, terracotta-roofed houses, vintage cycle parked nearby, small temple bell visible in distance',
+    light: 'Bright cinematic late-afternoon sunbeams filtering through leaves',
+    palette: 'Terracotta red, earthy sandstone, deep banyan green, sky blue',
+    image: ''
+  },
+  {
+    id: 'w_jalebi',
+    name: 'Evening Jalebi Shop',
+    emoji: '🥨',
+    desc: 'Lively Indian village sweet shop at dusk, glowing yellow warm bulbs hanging over a huge sizzling iron kadhai of golden jalebis, stacked brass trays of samosas and laddoos, lively village market backdrop',
+    light: 'Warm festive tungsten bulb glow against deep twilight blue sky',
+    palette: 'Saffron gold, warm amber, copper brown, twilight indigo',
+    image: ''
+  }
+];
+
+const CHAR_TEMPLATES = [
+  { name: 'Sheru (Desi Dog)', emoji: '🐕', age: 'Loyal street-smart Indian pariah dog', voice: 'Funny street-smart Hinglish buddy', face: 'Big soulful caramel eyes, perky ears, expressive snout, golden-brown coat with white chest patch', outfit: 'Red bandana tied around neck with tiny brass bell', habit: 'Tilts head whenever smelling samosas' },
+  { name: 'Gussa Mirchi', emoji: '🌶️', age: 'Anthropomorphized fiery green chili character', voice: 'Fast, hyper-angry hilarious squeaky voice', face: 'Fierce cartoonish eyebrows, blazing expressive eyes, puffing tiny steam from top stem', outfit: 'Glossy bright green chili pepper body with tiny cartoon arms and red boxing gloves', habit: 'Turns bright red when someone calls it mild' },
+  { name: 'Masterji Sharma', emoji: '👨‍🏫', age: '52-year-old strict yet funny school teacher', voice: 'Stern classical Hindi teacher cadence', face: 'Round brass spectacles perched on nose, silver-streaked hair, sharp raised eyebrows', outfit: 'Crisp cream safari shirt, grey trousers, wooden chalk duster in hand', habit: 'Taps spectacles before catching a student bluffing' },
+  { name: 'Samosa Don', emoji: '🥟', age: 'Anthropomorphized crispy golden samosa boss', voice: 'Heavy gangster-comedy Bollywood voice', face: 'Cool half-closed cartoon eyes, thick tiny mustache on crispy triangular crust', outfit: 'Golden-brown flaky samosa body wearing a tiny red silk scarf and dark boots', habit: 'Flexes crispy corners proudly' },
+  { name: 'Dadi Maa', emoji: '👵', age: '70-year-old clever Indian grandmother', voice: 'Sweet yet savage village Dadi voice', face: 'Kind twinkling eyes behind round glasses, silver hair tied in neat bun, warm smile', outfit: 'Bright pastel cotton saree with traditional border, glass bangles', habit: 'Solves every mystery with one sarcastic proverb' }
+];
+
+const WORLD_TEMPLATES = [
+  { name: 'Purani Haveli Gate', emoji: '🏚️', desc: 'Mysterious old Rajasthani haveli entrance with carved stone arches, creaky wooden iron-studded doors, flickering brass lanterns, overgrown vines, foggy courtyard', light: 'Moody blue moonlight with warm lantern flicker', palette: 'Midnight blue, weathered sandstone, warm lantern gold' },
+  { name: 'Desi Classroom', emoji: '🏫', desc: 'Classic Indian small-town school classroom, green blackboard with chalk formulas, wooden desks, ceiling fan spinning slowly, sunlit barred windows overlooking playground', light: 'Crisp morning sunbeams streaming through windows', palette: 'Chalkboard green, warm wood, cream walls, sunlight yellow' },
+  { name: 'Village Pond Ghat', emoji: '🏞️', desc: 'Peaceful Indian village pond with mossy stone steps, lotus leaves floating on calm reflective water, ducks swimming, distant mustard fields and temple spire', light: 'Soft sunrise pink-and-gold reflection on water', palette: 'Emerald water, golden sunrise, mustard yellow, warm stone' },
+  { name: 'Desi Kitchen Counter', emoji: '🍳', desc: 'Vibrant Indian home kitchen countertop from miniature food-character perspective, shiny steel dabbas, spice jars, rolling pin, tawa on gas stove, warm tiles', light: 'Bright cozy indoor kitchen lighting with rim highlights', palette: 'Steel silver, turmeric yellow, chili red, warm tile cream' }
+];
+
+const CAMERAS = ['Close-up Reaction', 'Medium Two-Shot', 'Dynamic Low Angle', 'Slow Dramatic Zoom', 'Over-the-Shoulder', 'Wide Establishing'];
+const MOODS = ['Comedy Vibrant', 'Shocked Suspense', 'Golden Hour Warm', 'Night Lantern Mystery', 'High-Energy Viral'];
+const EXPRESSIONS = ['Shocked', 'Funny Smirk', 'Angry', 'Excited', 'Confused', 'Proud'];
+
+const SAMPLES = [
+  'Chintu chai peete hue ghabra gaya jab Guddu ne bataya ki uska ₹500 ka note nakli lag raha hai, aur achanak ₹500 ka note khud bol padta hai!',
+  'Attitude ₹500 Note chai ki tapri par akad dikha raha hai ki wahi sabse bada boss hai, tabhi Chintu use chhote chillar se challenge kar deta hai.',
+  'Raat ko Banyan Tree Chauraha par ajeeb si aawaz aati hai; Chintu aur Guddu torch lekar dekhte hain toh ek hilarious twist nikalta hai!'
+];
+
+const I18N = {
+  hi: {
+    earlyTag: 'EARLY ACCESS • FREE LAUNCH',
+    styleLock: '🎨 Style Lock:',
+    installTitle: 'CharVault App Install Karein',
+    installSub: 'Home screen par full-screen app jaisa chalayein',
+    modeSingle: '🎬 Single Scene',
+    modeSingleSub: '1 Viral Clip Prompt',
+    modeEpisode: 'Full Episode Chain',
+    selectChars: '1. Characters Chuno (1–3)',
+    selectWorld: '2. World / Location Chuno',
+    actionLabel: '3. Scene Action ya Story Idea likho (Hindi / Hinglish)',
+    genBtn: 'Consistent Prompt & Viral Pack Banao',
+    outTitle: 'Generated Creator Pack',
+    charVaultTitle: 'Character Consistency Vault',
+    charVaultDesc: 'Ek baar character ki face, outfit aur habit lock karo—har scene mein bilkul same dikhega.',
+    worldVaultTitle: 'World & Location Vault',
+    worldVaultDesc: 'Gaon ka chauraha, chai tapri, haveli ya classroom lock karo taaki background & lighting consistent rahe.',
+    savedTitle: 'Saved Episodes & Prompts',
+    navStudio: 'Studio', navChars: 'Characters', navWorlds: 'Worlds', navSaved: 'Saved'
+  },
+  en: {
+    earlyTag: 'EARLY ACCESS • FREE LAUNCH',
+    styleLock: '🎨 Style Lock:',
+    installTitle: 'Install CharVault App',
+    installSub: 'Add to home screen for full-screen studio experience',
+    modeSingle: '🎬 Single Scene',
+    modeSingleSub: '1 Viral Clip Prompt',
+    modeEpisode: 'Full Episode Chain',
+    selectChars: '1. Select Characters (1–3)',
+    selectWorld: '2. Select World / Location',
+    actionLabel: '3. Enter Scene Action or Story Idea',
+    genBtn: 'Generate Consistent Prompt & Viral Pack',
+    outTitle: 'Generated Creator Pack',
+    charVaultTitle: 'Character Consistency Vault',
+    charVaultDesc: 'Lock face, outfit, and signature habits once so your character stays identical in every clip.',
+    worldVaultTitle: 'World & Location Vault',
+    worldVaultDesc: 'Save recurring locations with fixed landmarks and lighting for consistent episodes.',
+    savedTitle: 'Saved Episodes & Prompts',
+    navStudio: 'Studio', navChars: 'Characters', navWorlds: 'Worlds', navSaved: 'Saved'
+  }
+};
+
+let state = loadState();
+let genMode = 'single';
+let selectedStage = []; // [{ id, position, expression }]
+let selectedCamera = CAMERAS[0];
+let selectedMood = MOODS[0];
+let lastOutput = null;
+let tempCharImg = '';
+let tempWorldImg = '';
+let deferredInstallPrompt = null;
+
+function todayKey() {
+  const ist = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+  return ist.toISOString().slice(0, 10);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        lang: parsed.lang || 'hi',
+        globalStyle: parsed.globalStyle || '3D Pixar-style animated cinematic, expressive big eyes, soft rim lighting, vibrant textures, ultra detailed',
+        userApiKey: parsed.userApiKey || '',
+        feedbackLink: parsed.feedbackLink || '',
+        quotaDate: parsed.quotaDate || todayKey(),
+        quotaUsed: parsed.quotaDate === todayKey() ? (parsed.quotaUsed || 0) : 0,
+        chars: Array.isArray(parsed.chars) && parsed.chars.length ? parsed.chars : structuredClone(DEFAULT_CHARS),
+        worlds: Array.isArray(parsed.worlds) && parsed.worlds.length ? parsed.worlds : structuredClone(DEFAULT_WORLDS),
+        saved: Array.isArray(parsed.saved) ? parsed.saved : []
+      };
+    }
+  } catch (e) {}
+  return {
+    lang: 'hi',
+    globalStyle: '3D Pixar-style animated cinematic, expressive big eyes, soft rim lighting, vibrant textures, ultra detailed',
+    userApiKey: '',
+    feedbackLink: '',
+    quotaDate: todayKey(),
+    quotaUsed: 0,
+    chars: structuredClone(DEFAULT_CHARS),
+    worlds: structuredClone(DEFAULT_WORLDS),
+    saved: []
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('Storage full! Export backup or clear old reference images.');
+  }
+  updateStorageMeter();
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* =========================================================
+   API CALLER (OPTION B: /api/gemini + Optional Own Key)
+   ========================================================= */
+async function callGeminiAPI({ mode = 'text', prompt, systemInstruction = '', expectJson = false, aspectRatio = '1:1' }) {
+  // Check local date rollover
+  if (state.quotaDate !== todayKey()) {
+    state.quotaDate = todayKey();
+    state.quotaUsed = 0;
+    saveState();
+    updateQuotaUI();
+  }
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.userApiKey) {
+    headers['x-user-api-key'] = state.userApiKey.trim();
+  }
+
+  const resp = await fetch('/api/gemini', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ mode, prompt, systemInstruction, expectJson, aspectRatio })
+  });
+
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    if (resp.status === 429) {
+      state.quotaUsed = DAILY_LIMIT;
+      saveState();
+      updateQuotaUI();
+    }
+    throw new Error(data.error || `Request failed (${resp.status})`);
+  }
+
+  if (!state.userApiKey) {
+    if (data.quota && typeof data.quota.used === 'number') {
+      state.quotaUsed = data.quota.used;
+    } else {
+      state.quotaUsed = Math.min(DAILY_LIMIT, state.quotaUsed + 1);
+    }
+    saveState();
+    updateQuotaUI();
+  }
+
+  return data;
+}
+
+function updateQuotaUI() {
+  const badge = document.getElementById('quotaBadge');
+  const modalText = document.getElementById('modalQuotaText');
+  if (state.userApiKey) {
+    badge.textContent = '🔑 Unlimited';
+    badge.classList.remove('low');
+    if (modalText) modalText.textContent = 'Own API Key Active (Unlimited)';
+    return;
+  }
+  if (state.quotaDate !== todayKey()) {
+    state.quotaDate = todayKey();
+    state.quotaUsed = 0;
+  }
+  const left = Math.max(0, DAILY_LIMIT - state.quotaUsed);
+  badge.textContent = `⚡ ${left}/${DAILY_LIMIT} Free`;
+  badge.classList.toggle('low', left === 0);
+  if (modalText) modalText.textContent = `${left} / ${DAILY_LIMIT} Free Left Today`;
+}
+
+/* =========================================================
+   UI RENDERING & NAVIGATION
+   ========================================================= */
+function applyLang() {
+  const dict = I18N[state.lang] || I18N.hi;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById('langBtn').textContent = state.lang === 'hi' ? 'EN' : 'हिं';
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'hi' ? 'en' : 'hi';
+  saveState();
+  applyLang();
+  toast(state.lang === 'hi' ? 'Hinglish mode ON' : 'English mode ON');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach((n) => n.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`nav-${tab}`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setGenMode(mode) {
+  genMode = mode;
+  document.getElementById('modeSingleBtn').classList.toggle('active', mode === 'single');
+  document.getElementById('modeEpisodeBtn').classList.toggle('active', mode === 'episode');
+  document.getElementById('episodeOptions').style.display = mode === 'episode' ? 'block' : 'none';
+}
+
+function renderStudioControls() {
+  // Character chips
+  const wrap = document.getElementById('studioCharChips');
+  wrap.innerHTML = '';
+  state.chars.forEach((c) => {
+    const isSel = selectedStage.some((s) => s.id === c.id);
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (isSel ? ' active' : '');
+    btn.textContent = `${c.emoji || '🎭'} ${c.name}`;
+    btn.onclick = () => toggleStageChar(c.id);
+    wrap.appendChild(btn);
+  });
+
+  // Staging controls for selected characters
+  const st = document.getElementById('stagingArea');
+  st.innerHTML = '';
+  selectedStage.forEach((s, idx) => {
+    const c = state.chars.find((x) => x.id === s.id);
+    if (!c) return;
+    const row = document.createElement('div');
+    row.className = 'stage-row';
+    row.innerHTML = `
+      <div class="stage-top">
+        <strong style="font-size:12px;">${c.emoji || '🎭'} ${escapeHtml(c.name)}</strong>
+        <button class="btn btn-danger btn-sm" onclick="toggleStageChar('${c.id}')">Remove</button>
+      </div>
+      <div class="stage-controls">
+        <select class="select" style="padding:6px 8px; font-size:12px;" onchange="updateStage(${idx}, 'position', this.value)">
+          ${['Center', 'Left Foreground', 'Right Foreground', 'Background'].map((pos) =>
+            `<option value="${pos}" ${s.position === pos ? 'selected' : ''}>📍 ${pos}</option>`
+          ).join('')}
+        </select>
+        <select class="select" style="padding:6px 8px; font-size:12px;" onchange="updateStage(${idx}, 'expression', this.value)">
+          ${EXPRESSIONS.map((ex) =>
+            `<option value="${ex}" ${s.expression === ex ? 'selected' : ''}>😮 ${ex}</option>`
+          ).join('')}
+        </select>
+      </div>
+    `;
+    st.appendChild(row);
+  });
+
+  // Worlds dropdown
+  const wSel = document.getElementById('studioWorld');
+  const prevW = wSel.value;
+  wSel.innerHTML = state.worlds.map((w) =>
+    `<option value="${w.id}">${w.emoji || '🗺️'} ${escapeHtml(w.name)}</option>`
+  ).join('');
+  if (prevW && state.worlds.some((w) => w.id === prevW)) wSel.value = prevW;
+
+  // Camera & Mood chips
+  document.getElementById('cameraChips').innerHTML = CAMERAS.map((c) =>
+    `<button class="chip ${selectedCamera === c ? 'active' : ''}" onclick="selectedCamera='${c}'; renderStudioControls();">${c}</button>`
+  ).join('');
+  document.getElementById('moodChips').innerHTML = MOODS.map((m) =>
+    `<button class="chip ${selectedMood === m ? 'active' : ''}" onclick="selectedMood='${m}'; renderStudioControls();">${m}</button>`
+  ).join('');
+}
+
+function toggleStageChar(id) {
+  const idx = selectedStage.findIndex((s) => s.id === id);
+  if (idx >= 0) {
+    selectedStage.splice(idx, 1);
+  } else {
+    if (selectedStage.length >= 3) {
+      toast('Max 3 characters ek scene mein select kar sakte ho!');
+      return;
+    }
+    const defaultPos = selectedStage.length === 0 ? 'Center' : (selectedStage.length === 1 ? 'Right Foreground' : 'Left Foreground');
+    if (selectedStage.length === 1 && selectedStage[0].position === 'Center') {
+      selectedStage[0].position = 'Left Foreground';
+    }
+    selectedStage.push({ id, position: defaultPos, expression: 'Excited' });
+  }
+  renderStudioControls();
+}
+
+function updateStage(idx, field, val) {
+  if (selectedStage[idx]) selectedStage[idx][field] = val;
+}
+
+function fillSample(i) {
+  document.getElementById('sceneAction').value = SAMPLES[i] || '';
+  if (selectedStage.length === 0 && state.chars.length >= 2) {
+    selectedStage = [
+      { id: state.chars[0].id, position: 'Left Foreground', expression: 'Shocked' },
+      { id: state.chars[1].id, position: 'Right Foreground', expression: 'Funny Smirk' }
+    ];
+    renderStudioControls();
+  }
+}
+
+/* =========================================================
+   CHARACTER & WORLD VAULTS
+   ========================================================= */
+function renderChars() {
+  const grid = document.getElementById('charGrid');
+  grid.innerHTML = state.chars.map((c) => `
+    <div class="vault-card">
+      <div class="vault-thumb">
+        ${c.image ? `<img src="${c.image}" alt="${escapeHtml(c.name)}" />` : `<span>${c.emoji || '🎭'}</span>`}
+      </div>
+      <div class="vault-body">
+        <div class="vault-name">${escapeHtml(c.name)}</div>
+        <div class="vault-meta">${escapeHtml(c.age || c.face)}</div>
+        <div class="vault-actions">
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openCharModal('${c.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteChar('${c.id}')">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('charTemplateChips').innerHTML = CHAR_TEMPLATES.map((t, i) =>
+    `<button class="chip" onclick="addCharTemplate(${i})">+ ${t.emoji} ${escapeHtml(t.name)}</button>`
+  ).join('');
+}
+
+function renderWorlds() {
+  const grid = document.getElementById('worldGrid');
+  grid.innerHTML = state.worlds.map((w) => `
+    <div class="vault-card">
+      <div class="vault-thumb">
+        ${w.image ? `<img src="${w.image}" alt="${escapeHtml(w.name)}" />` : `<span>${w.emoji || '🗺️'}</span>`}
+      </div>
+      <div class="vault-body">
+        <div class="vault-name">${escapeHtml(w.name)}</div>
+        <div class="vault-meta">${escapeHtml(w.desc)}</div>
+        <div class="vault-actions">
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openWorldModal('${w.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteWorld('${w.id}')">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('worldTemplateChips').innerHTML = WORLD_TEMPLATES.map((t, i) =>
+    `<button class="chip" onclick="addWorldTemplate(${i})">+ ${t.emoji} ${escapeHtml(t.name)}</button>`
+  ).join('');
+}
+
+function addCharTemplate(i) {
+  const t = CHAR_TEMPLATES[i];
+  state.chars.push({ id: 'c_' + Date.now(), ...t, image: '' });
+  saveState(); renderChars(); renderStudioControls();
+  toast(`${t.name} vault mein add ho gaya!`);
+}
+
+function addWorldTemplate(i) {
+  const t = WORLD_TEMPLATES[i];
+  state.worlds.push({ id: 'w_' + Date.now(), ...t, image: '' });
+  saveState(); renderWorlds(); renderStudioControls();
+  toast(`${t.name} vault mein add ho gaya!`);
+}
+
+function openCharModal(id = '') {
+  const c = state.chars.find((x) => x.id === id);
+  document.getElementById('charModalTitle').textContent = c ? `Edit ${c.name}` : '🎭 New Character Studio';
+  document.getElementById('cId').value = c ? c.id : '';
+  document.getElementById('cQuickIdea').value = '';
+  document.getElementById('cName').value = c ? c.name : '';
+  document.getElementById('cAge').value = c ? (c.age || '') : '';
+  document.getElementById('cVoice').value = c ? (c.voice || '') : '';
+  document.getElementById('cFace').value = c ? (c.face || '') : '';
+  document.getElementById('cOutfit').value = c ? (c.outfit || '') : '';
+  document.getElementById('cHabit').value = c ? (c.habit || '') : '';
+  tempCharImg = c ? (c.image || '') : '';
+  renderPreviewBox('cPreviewBox', tempCharImg);
+  openModal('charModal');
+}
+
+function saveCharacter() {
+  const name = document.getElementById('cName').value.trim();
+  const face = document.getElementById('cFace').value.trim();
+  const outfit = document.getElementById('cOutfit').value.trim();
+  if (!name || !face || !outfit) {
+    toast('Name, Face Lock aur Outfit Lock bharna zaroori hai!');
+    return;
+  }
+  const id = document.getElementById('cId').value;
+  const obj = {
+    id: id || ('c_' + Date.now()),
+    name,
+    emoji: '🎭',
+    age: document.getElementById('cAge').value.trim(),
+    voice: document.getElementById('cVoice').value.trim(),
+    face,
+    outfit,
+    habit: document.getElementById('cHabit').value.trim(),
+    image: tempCharImg
+  };
+  if (id) {
+    const idx = state.chars.findIndex((x) => x.id === id);
+    if (idx >= 0) { obj.emoji = state.chars[idx].emoji || '🎭'; state.chars[idx] = obj; }
+  } else {
+    state.chars.push(obj);
+  }
+  saveState(); renderChars(); renderStudioControls();
+  closeModal('charModal');
+  toast(`${name} saved!`);
+}
+
+function deleteChar(id) {
+  if (state.chars.length <= 1) { toast('Kam se kam 1 character rehna chahiye!'); return; }
+  state.chars = state.chars.filter((x) => x.id !== id);
+  selectedStage = selectedStage.filter((s) => s.id !== id);
+  saveState(); renderChars(); renderStudioControls();
+  toast('Character deleted.');
+}
+
+function openWorldModal(id = '') {
+  const w = state.worlds.find((x) => x.id === id);
+  document.getElementById('worldModalTitle').textContent = w ? `Edit ${w.name}` : '🗺️ New World / Place Studio';
+  document.getElementById('wId').value = w ? w.id : '';
+  document.getElementById('wQuickIdea').value = '';
+  document.getElementById('wName').value = w ? w.name : '';
+  document.getElementById('wDesc').value = w ? (w.desc || '') : '';
+  document.getElementById('wLight').value = w ? (w.light || '') : '';
+  document.getElementById('wPalette').value = w ? (w.palette || '') : '';
+  tempWorldImg = w ? (w.image || '') : '';
+  renderPreviewBox('wPreviewBox', tempWorldImg);
+  openModal('worldModal');
+}
+
+function saveWorld() {
+  const name = document.getElementById('wName').value.trim();
+  const desc = document.getElementById('wDesc').value.trim();
+  if (!name || !desc) { toast('Location Name aur Environment description zaroori hai!'); return; }
+  const id = document.getElementById('wId').value;
+  const obj = {
+    id: id || ('w_' + Date.now()),
+    name,
+    emoji: '🗺️',
+    desc,
+    light: document.getElementById('wLight').value.trim(),
+    palette: document.getElementById('wPalette').value.trim(),
+    image: tempWorldImg
+  };
+  if (id) {
+    const idx = state.worlds.findIndex((x) => x.id === id);
+    if (idx >= 0) { obj.emoji = state.worlds[idx].emoji || '🗺️'; state.worlds[idx] = obj; }
+  } else {
+    state.worlds.push(obj);
+  }
+  saveState(); renderWorlds(); renderStudioControls();
+  closeModal('worldModal');
+  toast(`${name} saved!`);
+}
+
+function deleteWorld(id) {
+  if (state.worlds.length <= 1) { toast('Kam se kam 1 world rehna chahiye!'); return; }
+  state.worlds = state.worlds.filter((x) => x.id !== id);
+  saveState(); renderWorlds(); renderStudioControls();
+  toast('Location deleted.');
+}
+
+/* =========================================================
+   AI AUTO-BUILD CHARACTER & WORLD + VISUAL REFERENCE
+   ========================================================= */
+async function autoBuildCharacter() {
+  const idea = document.getElementById('cQuickIdea').value.trim();
+  if (!idea) { toast('Pehle Quick Idea box mein character ke baare mein 1 line likho!'); return; }
+  const btn = document.getElementById('autoCharBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  try {
+    const prompt = `Convert this character idea into a strict, consistent visual Character Bible JSON for AI animation (${state.globalStyle}).
+Idea: "${idea}"
+Return ONLY valid JSON with keys: name, age, voice, face, outfit, habit. Keep face and outfit highly specific and visual in English so AI image/video models reproduce the exact same character every time.`;
+    const res = await callGeminiAPI({ mode: 'text', prompt, expectJson: true });
+    const parsed = safeJsonParse(res.text);
+    if (parsed) {
+      if (parsed.name) document.getElementById('cName').value = parsed.name;
+      if (parsed.age) document.getElementById('cAge').value = parsed.age;
+      if (parsed.voice) document.getElementById('cVoice').value = parsed.voice;
+      if (parsed.face) document.getElementById('cFace').value = parsed.face;
+      if (parsed.outfit) document.getElementById('cOutfit').value = parsed.outfit;
+      if (parsed.habit) document.getElementById('cHabit').value = parsed.habit;
+      toast('Character Bible auto-filled!');
+    }
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '✨ AI Fill';
+  }
+}
+
+async function autoBuildWorld() {
+  const idea = document.getElementById('wQuickIdea').value.trim();
+  if (!idea) { toast('Pehle Quick Idea box mein place ke baare mein 1 line likho!'); return; }
+  const btn = document.getElementById('autoWorldBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  try {
+    const prompt = `Convert this location idea into a strict, consistent visual World Bible JSON for AI animation (${state.globalStyle}).
+Idea: "${idea}"
+Return ONLY valid JSON with keys: name, desc, light, palette. Describe fixed visual landmarks, props, lighting, and colors in English.`;
+    const res = await callGeminiAPI({ mode: 'text', prompt, expectJson: true });
+    const parsed = safeJsonParse(res.text);
+    if (parsed) {
+      if (parsed.name) document.getElementById('wName').value = parsed.name;
+      if (parsed.desc) document.getElementById('wDesc').value = parsed.desc;
+      if (parsed.light) document.getElementById('wLight').value = parsed.light;
+      if (parsed.palette) document.getElementById('wPalette').value = parsed.palette;
+      toast('World Bible auto-filled!');
+    }
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '✨ AI Fill';
+  }
+}
+
+async function generateEntityImage(type) {
+  let prompt = '';
+  let btnId = '';
+  if (type === 'char') {
+    const name = document.getElementById('cName').value.trim();
+    const face = document.getElementById('cFace').value.trim();
+    const outfit = document.getElementById('cOutfit').value.trim();
+    const age = document.getElementById('cAge').value.trim();
+    if (!face && !outfit) { toast('Pehle Face aur Outfit details bharo (ya AI Fill dabao)!'); return; }
+    prompt = `Character reference portrait of ${name || 'character'}, ${age}. Face: ${face}. Outfit: ${outfit}. Style: ${state.globalStyle}. Clean neutral studio background, full upper body visible, centered, consistent character sheet look.`;
+    btnId = 'genCharImgBtn';
+  } else {
+    const name = document.getElementById('wName').value.trim();
+    const desc = document.getElementById('wDesc').value.trim();
+    const light = document.getElementById('wLight').value.trim();
+    const palette = document.getElementById('wPalette').value.trim();
+    if (!desc) { toast('Pehle Environment description bharo!'); return; }
+    prompt = `Establishing environment concept art of ${name || 'location'}. Details: ${desc}. Lighting: ${light}. Color palette: ${palette}. Style: ${state.globalStyle}. Wide cinematic view, no characters.`;
+    btnId = 'genWorldImgBtn';
+  }
+
+  const btn = document.getElementById(btnId);
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generating...';
+  try {
+    const res = await callGeminiAPI({ mode: 'image', prompt, aspectRatio: '1:1' });
+    if (res.imageDataUrl) {
+      const compressed = await compressDataUrl(res.imageDataUrl, 340, 0.78);
+      if (type === 'char') { tempCharImg = compressed; renderPreviewBox('cPreviewBox', compressed); }
+      else { tempWorldImg = compressed; renderPreviewBox('wPreviewBox', compressed); }
+      toast('Reference image ready!');
+    }
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '🎨 Generate AI Preview';
+  }
+}
+
+function handleImageUpload(event, type) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const compressed = await compressDataUrl(reader.result, 340, 0.78);
+    if (type === 'char') { tempCharImg = compressed; renderPreviewBox('cPreviewBox', compressed); }
+    else { tempWorldImg = compressed; renderPreviewBox('wPreviewBox', compressed); }
+    toast('Photo compressed & attached!');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function clearEntityImg(type) {
+  if (type === 'char') { tempCharImg = ''; renderPreviewBox('cPreviewBox', ''); }
+  else { tempWorldImg = ''; renderPreviewBox('wPreviewBox', ''); }
+}
+
+function renderPreviewBox(boxId, dataUrl) {
+  const box = document.getElementById(boxId);
+  if (!dataUrl) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = 'flex';
+  box.innerHTML = `<img src="${dataUrl}" alt="Reference Preview" />`;
+}
+
+function compressDataUrl(dataUrl, maxDim = 340, quality = 0.78) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+      else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+/* =========================================================
+   PRO STUDIO GENERATION (SINGLE SCENE + EPISODE CHAIN)
+   ========================================================= */
+async function generateStudioOutput() {
+  const action = document.getElementById('sceneAction').value.trim();
+  if (!action) { toast('Scene action ya story idea likho!'); return; }
+  if (selectedStage.length === 0) {
+    selectedStage.push({ id: state.chars[0].id, position: 'Center', expression: 'Excited' });
+    renderStudioControls();
+  }
+
+  const charsDetail = selectedStage.map((s) => {
+    const c = state.chars.find((x) => x.id === s.id);
+    if (!c) return '';
+    return `- ${c.name} (${c.age}): FACE=[${c.face}] | OUTFIT=[${c.outfit}] | HABIT=[${c.habit}] | VOICE=[${c.voice}] | STAGE_POSITION=[${s.position}] | EXPRESSION=[${s.expression}]`;
+  }).join('\n');
+
+  const world = state.worlds.find((w) => w.id === document.getElementById('studioWorld').value) || state.worlds[0];
+  const ratio = document.getElementById('aspectRatio').value;
+  const toolTarget = document.getElementById('toolTarget').value;
+  const sceneCount = document.getElementById('sceneCount').value;
+  const endingStyle = document.getElementById('endingStyle').value;
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Building Consistent Creator Pack...';
+
+  try {
+    let prompt = '';
+    if (genMode === 'single') {
+      prompt = `You are an elite Indian AI Short-Form Video Director specializing in strict character consistency and viral retention (YouTube Shorts / Instagram Reels).
+GLOBAL VISUAL STYLE: ${state.globalStyle}
+TARGET AI TOOL FORMAT: ${toolTarget}
+ASPECT RATIO: ${ratio}
+CAMERA: ${selectedCamera} | MOOD/LIGHTING: ${selectedMood}
+
+LOCKED CHARACTERS (MUST repeat exact face, hair, and outfit visual descriptors inside the English prompts so the AI never changes them):
+${charsDetail}
+
+LOCKED LOCATION:
+${world.name}: ${world.desc} | Lighting: ${world.light} | Palette: ${world.palette}
+
+SCENE ACTION:
+"${action}"
+
+Return ONLY valid JSON with these exact keys:
+{
+  "imagePrompt": "Hyper-detailed English image prompt embedding exact locked character faces, outfits, positions, expressions, locked location, lighting, style, and --ar ${ratio}",
+  "videoPrompt": "Detailed English 7-8 second video motion prompt with camera movement, lip-sync cues, character consistency lock, and fast-paced visual action",
+  "viralHook": "0-2 second scroll-stopping visual + audio hook in punchy natural Hinglish",
+  "dialogue": "Natural expressive Hinglish dialogue with voice emotion cues like [excited], [shocked], [whisper], [pause]",
+  "viralPack": {
+    "thumbnailPrompt": "High-CTR English thumbnail prompt with exaggerated facial expression, vibrant contrast, and locked character appearance",
+    "titles": ["Catchy Hinglish Title 1", "Curiosity Title 2", "Viral Short Title 3"],
+    "caption": "Short engaging Hinglish caption with CTA",
+    "hashtags": "#shorts #aistories #hindicartoon #reelsindia ..."
+  }
+}`;
+    } else {
+      prompt = `You are an elite Indian AI Short-Form Video Director creating a connected ${sceneCount}-scene animated episode (each clip 7–8 seconds) with strict visual character & world continuity.
+GLOBAL VISUAL STYLE: ${state.globalStyle}
+TARGET AI TOOL FORMAT: ${toolTarget}
+ASPECT RATIO: ${ratio}
+CAMERA: ${selectedCamera} | MOOD/LIGHTING: ${selectedMood}
+ENDING STYLE: ${endingStyle}
+
+LOCKED CHARACTERS (Embed exact locked face & outfit details in EVERY scene prompt):
+${charsDetail}
+
+LOCKED LOCATION:
+${world.name}: ${world.desc} | Lighting: ${world.light} | Palette: ${world.palette}
+
+STORY IDEA:
+"${action}"
+
+Return ONLY valid JSON with these exact keys:
+{
+  "episodeTitle": "Catchy Episode Name",
+  "viralHook": "0-2 second scroll-stopping opening hook in Hinglish",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "duration": "0-8s",
+      "beat": "Short Hindi/Hinglish beat summary",
+      "imagePrompt": "Consistent English image prompt with full locked face/outfit/location details (${ratio})",
+      "videoPrompt": "Consistent English 7-8s motion + camera continuity prompt",
+      "dialogue": "Natural Hinglish dialogue with [emotion] cues"
+    }
+  ],
+  "viralPack": {
+    "thumbnailPrompt": "High-CTR English thumbnail prompt with locked character look & dramatic emotion",
+    "titles": ["Title 1", "Title 2", "Title 3"],
+    "caption": "Engaging Hinglish caption with Part 2 / comment CTA",
+    "hashtags": "#shorts #aianimation #hindistories ..."
+  }
+}`;
+    }
+
+    const res = await callGeminiAPI({ mode: 'text', prompt, expectJson: true });
+    const parsed = safeJsonParse(res.text);
+    if (!parsed) throw new Error('AI response parse nahi ho paya. Dobara try karein.');
+
+    lastOutput = {
+      mode: genMode,
+      ratio,
+      worldName: world.name,
+      charNames: selectedStage.map((s) => state.chars.find((c) => c.id === s.id)?.name).filter(Boolean),
+      action,
+      data: parsed,
+      createdAt: new Date().toLocaleString()
+    };
+
+    renderOutput(lastOutput);
+    document.getElementById('outputSection').style.display = 'block';
+    document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    toast('Consistent Creator Pack ready!');
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✨ <span data-i18n="genBtn">' + (I18N[state.lang]?.genBtn || 'Generate Consistent Prompt & Viral Pack') + '</span>';
+  }
+}
+
+function renderOutput(out) {
+  _copyPool = [];
+  const container = document.getElementById('outputCards');
+  const d = out.data;
+  let html = '';
+
+  if (out.mode === 'single') {
+    html += makeOutCard('⚡ 0–2s Viral Opening Hook', d.viralHook);
+    html += makeOutCard('🎙️ Hinglish Dialogue & Pacing', d.dialogue);
+    html += makeOutCard('🖼️ Consistent Image Prompt (' + out.ratio + ')', d.imagePrompt);
+    html += makeOutCard('🎥 Video Motion Prompt (7–8s)', d.videoPrompt);
+  } else {
+    html += makeOutCard('🎬 Episode: ' + (d.episodeTitle || 'Untitled'), '0–2s Hook: ' + (d.viralHook || ''));
+    (d.scenes || []).forEach((sc) => {
+      html += `
+        <div class="out-card" style="border-color:rgba(124,92,255,0.45);">
+          <div class="out-head">
+            <span class="out-tag">Scene ${sc.sceneNumber} (${sc.duration || '7-8s'}) — ${escapeHtml(sc.beat || '')}</span>
+            <button class="btn btn-ghost btn-sm" onclick="copyFromPool(${regCopy(formatSceneCopy(sc))})">📋 Copy</button>
+          </div>
+          <div class="out-text" style="margin-bottom:6px;"><strong>🎙️ Dialogue:</strong> ${escapeHtml(sc.dialogue || '')}</div>
+          <div class="out-text" style="margin-bottom:6px;"><strong>🖼️ Image:</strong> ${escapeHtml(sc.imagePrompt || '')}</div>
+          <div class="out-text"><strong>🎥 Video:</strong> ${escapeHtml(sc.videoPrompt || '')}</div>
+        </div>
+      `;
+    });
+  }
+  container.innerHTML = html;
+
+  // Viral Packaging Card
+  const vp = d.viralPack;
+  const vpCard = document.getElementById('viralPackCard');
+  if (vp) {
+    vpCard.style.display = 'block';
+    document.getElementById('thumbPreviewBox').style.display = 'none';
+    document.getElementById('thumbPreviewBox').innerHTML = '';
+    const titlesHtml = (vp.titles || []).map((t, i) => `${i + 1}. ${t}`).join('\n');
+    document.getElementById('viralPackBody').innerHTML =
+      makeOutCard('🖼️ High-CTR Thumbnail Prompt', vp.thumbnailPrompt) +
+      makeOutCard('🏷️ Viral Titles', titlesHtml) +
+      makeOutCard('📝 Caption & Hashtags', `${vp.caption || ''}\n\n${vp.hashtags || ''}`);
+  } else {
+    vpCard.style.display = 'none';
+  }
+}
+
+function makeOutCard(title, text) {
+  const safe = text || '';
+  return `
+    <div class="out-card">
+      <div class="out-head">
+        <span class="out-tag">${escapeHtml(title)}</span>
+        <button class="btn btn-ghost btn-sm" onclick="copyFromPool(${regCopy(safe)})">📋 Copy</button>
+      </div>
+      <div class="out-text">${escapeHtml(safe)}</div>
+    </div>
+  `;
+}
+
+function formatSceneCopy(sc) {
+  return `SCENE ${sc.sceneNumber} (${sc.duration || '7-8s'}) - ${sc.beat || ''}\nDialogue: ${sc.dialogue || ''}\nImage Prompt: ${sc.imagePrompt || ''}\nVideo Prompt: ${sc.videoPrompt || ''}`;
+}
+
+function formatFullScript(out) {
+  const d = out.data;
+  let txt = `=== CHARVAULT PRO PACK ===\nCharacters: ${out.charNames.join(', ')}\nWorld: ${out.worldName} | Ratio: ${out.ratio}\n\n`;
+  if (out.mode === 'single') {
+    txt += `0-2s HOOK:\n${d.viralHook}\n\nDIALOGUE:\n${d.dialogue}\n\nIMAGE PROMPT:\n${d.imagePrompt}\n\nVIDEO PROMPT:\n${d.videoPrompt}\n`;
+  } else {
+    txt += `EPISODE: ${d.episodeTitle}\n0-2s HOOK: ${d.viralHook}\n\n`;
+    (d.scenes || []).forEach((sc) => { txt += formatSceneCopy(sc) + '\n\n'; });
+  }
+  if (d.viralPack) {
+    txt += `\n--- VIRAL SEO PACK ---\nTHUMBNAIL PROMPT:\n${d.viralPack.thumbnailPrompt}\n\nTITLES:\n${(d.viralPack.titles || []).join('\n')}\n\nCAPTION:\n${d.viralPack.caption}\n${d.viralPack.hashtags}`;
+  }
+  return txt;
+}
+
+function copyFullOutput() {
+  if (!lastOutput) return;
+  copyText(formatFullScript(lastOutput));
+}
+
+function copyViralSeo() {
+  const vp = lastOutput?.data?.viralPack;
+  if (!vp) return;
+  const txt = `Titles:\n${(vp.titles || []).join('\n')}\n\nCaption:\n${vp.caption || ''}\n\n${vp.hashtags || ''}`;
+  copyText(txt);
+}
+
+async function generateThumbnailPreview() {
+  const p = lastOutput?.data?.viralPack?.thumbnailPrompt;
+  if (!p) { toast('Pehle scene generate karo!'); return; }
+  const btn = document.getElementById('genThumbBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generating...';
+  try {
+    const res = await callGeminiAPI({ mode: 'image', prompt: p, aspectRatio: lastOutput.ratio || '9:16' });
+    if (res.imageDataUrl) {
+      const box = document.getElementById('thumbPreviewBox');
+      box.style.display = 'flex';
+      box.innerHTML = `<img src="${res.imageDataUrl}" alt="AI Thumbnail Preview" />`;
+      toast('AI Thumbnail ready!');
+    }
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '🖼️ Generate AI Thumbnail Preview';
+  }
+}
+
+/* =========================================================
+   SAVED EPISODES & BACKUP
+   ========================================================= */
+function openSaveEpisodeModal() {
+  if (!lastOutput) return;
+  document.getElementById('epFolderInput').value = 'Episode 1';
+  document.getElementById('epTitleInput').value = lastOutput.data.episodeTitle || lastOutput.action.slice(0, 42);
+  openModal('saveEpModal');
+}
+
+function confirmSaveEpisode() {
+  const folder = document.getElementById('epFolderInput').value.trim() || 'Episode 1';
+  const title = document.getElementById('epTitleInput').value.trim() || 'Untitled Scene';
+  state.saved.unshift({
+    id: 'ep_' + Date.now(),
+    folder,
+    title,
+    fullText: formatFullScript(lastOutput),
+    meta: `${lastOutput.mode === 'episode' ? 'Episode Chain' : 'Single Scene'} • ${lastOutput.ratio} • ${lastOutput.createdAt}`
+  });
+  saveState();
+  renderSaved();
+  closeModal('saveEpModal');
+  toast(`Saved in "${folder}"!`);
+}
+
+function renderSaved() {
+  const filter = document.getElementById('folderFilter');
+  const folders = ['All Folders', ...new Set(state.saved.map((x) => x.folder))];
+  const cur = filter.value || 'All Folders';
+  filter.innerHTML = folders.map((f) => `<option value="${escapeHtml(f)}" ${f === cur ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('');
+
+  const list = document.getElementById('savedList');
+  const items = cur === 'All Folders' ? state.saved : state.saved.filter((x) => x.folder === cur);
+  if (items.length === 0) {
+    list.innerHTML = `<p class="muted-note" style="text-align:center; padding:18px 0;">Abhi koi episode save nahi hai. Studio tab se scene generate karke Save dabao!</p>`;
+    return;
+  }
+  list.innerHTML = items.map((item) => `
+    <div class="out-card">
+      <div class="out-head">
+        <div>
+          <span class="early-badge">${escapeHtml(item.folder)}</span>
+          <div style="font-size:13px; font-weight:700; margin-top:4px;">${escapeHtml(item.title)}</div>
+          <div class="muted-note">${escapeHtml(item.meta)}</div>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-ghost btn-sm" onclick="copySavedItem('${item.id}')">📋</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSaved('${item.id}')">🗑️</button>
+        </div>
+      </div>
+      <details style="margin-top:6px;">
+        <summary class="muted-note" style="cursor:pointer;">View Full Prompts & Script</summary>
+        <div class="out-text" style="margin-top:6px;">${escapeHtml(item.fullText)}</div>
+      </details>
+    </div>
+  `).join('');
+}
+
+function deleteSaved(id) {
+  state.saved = state.saved.filter((x) => x.id !== id);
+  saveState(); renderSaved();
+  toast('Deleted.');
+}
+
+function exportVault() {
+  const copy = { ...state, userApiKey: '' }; // Never export secret API key
+  const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `charvault-backup-${todayKey()}.json`;
+  a.click();
+  toast('Backup JSON downloaded!');
+}
+
+function importVault(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data.chars)) state.chars = data.chars;
+      if (Array.isArray(data.worlds)) state.worlds = data.worlds;
+      if (Array.isArray(data.saved)) state.saved = data.saved;
+      if (data.globalStyle) state.globalStyle = data.globalStyle;
+      saveState(); initUI();
+      toast('Vault restored successfully!');
+    } catch (e) {
+      toast('Invalid backup JSON file!');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function updateStorageMeter() {
+  try {
+    const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || '']).size;
+    const kb = (bytes / 1024).toFixed(1);
+    const el = document.getElementById('storageMeter');
+    if (el) el.textContent = `Used: ${kb} KB / ~5000 KB`;
+  } catch (e) {}
+}
+
+/* =========================================================
+   SETTINGS, MODALS & UTILITIES
+   ========================================================= */
+function openSettings() {
+  document.getElementById('userApiKeyInput').value = state.userApiKey || '';
+  document.getElementById('feedbackLinkInput').value = state.feedbackLink || '';
+  const anchor = document.getElementById('feedbackAnchor');
+  anchor.href = state.feedbackLink || 'https://forms.google.com/';
+  updateQuotaUI();
+  openModal('settingsModal');
+}
+
+function saveSettings() {
+  state.globalStyle = document.getElementById('globalStyle').value;
+  saveState();
+}
+
+function saveApiSettings() {
+  state.userApiKey = document.getElementById('userApiKeyInput').value.trim();
+  state.feedbackLink = document.getElementById('feedbackLinkInput').value.trim();
+  saveState();
+  updateQuotaUI();
+  closeModal('settingsModal');
+  toast('Settings saved!');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+let _copyPool = [];
+let _savedPool = {};
+function regCopy(txt) {
+  _copyPool.push(String(txt || ''));
+  return _copyPool.length - 1;
+}
+function copyFromPool(i) {
+  copyText(_copyPool[i] || '');
+}
+function copySavedItem(id) {
+  const item = state.saved.find((x) => x.id === id);
+  if (item) copyText(item.fullText);
+}
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('Copied to clipboard!')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    toast('Copied!');
+  });
+}
+
+function safeJsonParse(str) {
+  try { return JSON.parse(str); } catch (e) {
+    const m = str.match(/\{[\s\S]*\}/);
+    if (m) { try { return JSON.parse(m[0]); } catch (e2) {} }
+    return null;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* =========================================================
+   PWA SERVICE WORKER & INSTALL PROMPT
+   ========================================================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+});
+
+function initUI() {
+  document.getElementById('globalStyle').value = state.globalStyle;
+  if (selectedStage.length === 0 && state.chars.length) {
+    selectedStage = [{ id: state.chars[0].id, position: 'Center', expression: 'Excited' }];
+  }
+  applyLang();
+  updateQuotaUI();
+  renderStudioControls();
+  renderChars();
+  renderWorlds();
+  renderSaved();
+  updateStorageMeter();
+}
+
+initUI();
+</script>
+</body>
+</html>
